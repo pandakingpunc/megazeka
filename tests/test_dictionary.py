@@ -147,3 +147,25 @@ def test_real_zeyrek():
     assert not dictionary.valid('müsafir')
     assert 'misafir' in dictionary.candidates('müsafir')
     assert dictionary.available()
+
+
+def test_reranking_prefers_diacritic_phonetic_and_frequency():
+    # Diacritic fix beats arbitrary consonant substitution when model scores are close.
+    cands = {'geçikmeli': ['gecikmeli', 'geçilmeli'], 'asensörü': ['sensörü', 'asansörü'],
+             'tafsiyesine': ['tasfiyesine', 'tavsiyesine']}
+    score = scorer({
+        'maaş geçikmeli': -15.0,
+        'maaş gecikmeli': -10.5,
+        'maaş geçilmeli': -9.5,
+        'bina asensörü': -15.0,
+        'bina sensörü': -9.0,
+        'bina asansörü': -10.2,
+        'usta tafsiyesine': -15.0,
+        'usta tasfiyesine': -9.8,
+        'usta tavsiyesine': -10.4,
+    })
+    freqs = {'tavsiyesine': 40, 'tasfiyesine': 1, 'asansörü': 15, 'sensörü': 2, 'gecikmeli': 10, 'geçilmeli': 2}
+    kw = dict(valid=lambda w: w not in cands, candidates=lambda w: cands.get(w, []), known=never, freq=lambda w: freqs.get(w, 0))
+    assert assist('maaş geçikmeli', 'maaş geçikmeli', score, **kw)[0] == 'maaş gecikmeli'
+    assert assist('bina asensörü', 'bina asensörü', score, **kw)[0] == 'bina asansörü'
+    assert assist('usta tafsiyesine', 'usta tafsiyesine', score, **kw)[0] == 'usta tavsiyesine'

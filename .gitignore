@@ -28,3 +28,6 @@ reports/v3.2/
 
 # v3.5 yerel arşivleri
 data/v3.2-backup/
+
+# v5 sıkıştırılmış veri (HF veri deposunda yayınlanır, training/prepare_v5.py ile yeniden üretilir)
+data/v5/*.jsonl.gz

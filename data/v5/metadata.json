@@ -1,0 +1,98 @@
+{
+  "version": "v5",
+  "license": "CC BY-NC-SA 4.0 (all inputs CC0-1.0)",
+  "challenge_files_excluded": [
+    "challenge.jsonl",
+    "challenge2.jsonl",
+    "challenge3.jsonl",
+    "challenge4.jsonl",
+    "challenge5.jsonl",
+    "challenge6.jsonl"
+  ],
+  "blocked_keys_count": 1698,
+  "base_filtered": {
+    "train_dropped_by_challenges": 4,
+    "val_dropped_by_challenges": 0
+  },
+  "unused_common_voice_sentences": {
+    "train": 14882,
+    "validation": 338
+  },
+  "existing_targets_phonetic_augmented": 10175,
+  "modern_sentences": {
+    "train": 3142,
+    "validation": 130
+  },
+  "modern_explicit_groups": 533,
+  "added_by_difficulty": {
+    "train": {
+      "bitisik_caps": 6860,
+      "fonetik_karisik": 28439,
+      "fonetik_tek": 28895,
+      "kolay": 18917,
+      "orta": 19250,
+      "temiz": 34683,
+      "zor": 18918
+    },
+    "validation": {
+      "fonetik_tek": 467,
+      "orta": 21,
+      "temiz": 473
+    }
+  },
+  "splits": {
+    "train": {
+      "pairs": 226789,
+      "unique_targets": 45262,
+      "clean_pairs": 54389,
+      "clean_ratio": 0.2398,
+      "by_difficulty": {
+        "bitisik_caps": 6860,
+        "fonetik_karisik": 28439,
+        "fonetik_tek": 28895,
+        "kolay": 32578,
+        "orta": 43135,
+        "temiz": 54273,
+        "zor": 32609
+      },
+      "by_source": {
+        "Birleşik iki cümle": 1266,
+        "Common Voice / CC0-1.0": 31852,
+        "Common Voice v5 genişletme / CC0-1.0": 66924,
+        "Megazeka gündelik şablon / CC0-1.0": 8776,
+        "Megazeka hedefli şablon / CC0-1.0": 13895,
+        "Megazeka v3.5 hedefli / CC0-1.0": 15038,
+        "Megazeka v5 birleşik iki cümle / CC0-1.0": 6000,
+        "Megazeka v5 fonetik gürültü / CC0-1.0": 66763,
+        "Megazeka v5 modern Türkçe / CC0-1.0": 16275
+      },
+      "bytes": 16408211,
+      "sha256": "b8a386f200fa13c0b920b256b131d36e0a9750d2debf84be4ddfc51f7117016c"
+    },
+    "validation": {
+      "pairs": 4403,
+      "unique_targets": 1754,
+      "clean_pairs": 1475,
+      "clean_ratio": 0.335,
+      "by_difficulty": {
+        "fonetik_tek": 467,
+        "kolay": 638,
+        "orta": 1189,
+        "temiz": 1471,
+        "zor": 638
+      },
+      "by_source": {
+        "Common Voice / CC0-1.0": 637,
+        "Common Voice v5 genişletme / CC0-1.0": 338,
+        "Megazeka gündelik şablon / CC0-1.0": 800,
+        "Megazeka hedefli şablon / CC0-1.0": 1210,
+        "Megazeka v3.5 hedefli / CC0-1.0": 795,
+        "Megazeka v5 fonetik gürültü / CC0-1.0": 467,
+        "Megazeka v5 modern Türkçe / CC0-1.0": 156
+      },
+      "bytes": 274780,
+      "sha256": "f5d0ae3ef8819827972fffe35f8769b5c3f661d31fce19e322b499fd17b1fcdc"
+    }
+  },
+  "frozen_test_sha256": "43738c617c498e21753f71f9af928ac518c374e938742901a443e81b827e30a5"
+}
