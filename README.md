@@ -1,12 +1,51 @@
 # Megazeka · Türkçe Yazım Atölyesi
 
-Bu proje, **gerçekten yerelde eğitilen ByT5 + LoRA modeliyle** (v4: `google/byt5-base`; v3.2 ve öncesi: `google/byt5-small`) Türkçe metinlerin yazımını düzeltir. Türkçe masaüstü arayüzünde metin girişi, sonuç, panoya kopyalama ve isteğe bağlı öğrenme ekranları bulunur. Çıkarımda ağ bağlantısı veya ücretli yapay zekâ API'si kullanılmaz. Eğitim amaçlı küçük bir deneydir; kusursuz bir yazım denetleyicisi değildir.
+Bu proje, **ByT5 + LoRA modeliyle** (v5 ve v4: `google/byt5-base`; v3.2 ve öncesi: `google/byt5-small`) Türkçe metinlerin yazımını çevrimdışı düzeltir. Türkçe masaüstü arayüzünde metin girişi, sonuç, panoya kopyalama ve isteğe bağlı öğrenme ekranları bulunur. Çıkarımda ağ bağlantısı veya ücretli yapay zekâ API'si kullanılmaz. Eğitim amaçlı küçük bir deneydir; kusursuz bir yazım denetleyicisi değildir.
+
+- **Hugging Face (LoRA):** [pandakingpunc/megazeka-byt5-tr-spellfix](https://huggingface.co/pandakingpunc/megazeka-byt5-tr-spellfix) (v5: `CC BY-NC-SA 4.0`; eski sürümler `revision="v4"`, `"v3.2"` … `"v1"`)
+- **Hugging Face (GGUF):** [pandakingpunc/megazeka-byt5-tr-spellfix-GGUF](https://huggingface.co/pandakingpunc/megazeka-byt5-tr-spellfix-GGUF) (`F16` / `Q8_0` / `Q4_K_M`, `llama.cpp` uyumlu bayt-birebir ByT5 GGUF, `CC BY-NC-SA 4.0`)
+- **Hugging Face (Veri):** [pandakingpunc/megazeka-tr-spellfix-pairs](https://huggingface.co/datasets/pandakingpunc/megazeka-tr-spellfix-pairs) (v5: 226.789 eğitim çifti, `CC BY-NC-SA 4.0`)
+- **Kod lisansı:** `MIT` ([LICENSE](LICENSE)); `google/byt5-base` taban modeli `Apache-2.0`
 
 ## Sonuçlar
 
 **Tarayıcı demosu (yerel):** `space/` klasöründeki Gradio uygulaması; `pip install gradio==5.49.1` sonrası `python space/app.py` ile açılır. (Hugging Face artık ücretsiz hesapta Gradio Space barındırmadığı için şimdilik çevrim içi demo yok.)
 
-### v4 (en son sürüm)
+### v5 (en son sürüm)
+
+v5, tabanı `google/byt5-base` (581.653.248 parametre) olarak koruyup üç şeyi kökten yeniler:
+
+1. **3× daha büyük ve genel fonetik veri (`training/prepare_v5.py`, `src/megazeka/phonetic.py`, `training/v5_modern.py`):**
+   - **226.789 eğitim çifti** (45.262 benzersiz hedef; v4 70.831 / 20.756 idi) ve **4.403 doğrulama çifti**; temiz (kimlik) koruma oranı **%24,0**.
+   - Kullanılmayan **15.220 Common Voice TR (CC0-1.0)** cümlesi, sözcükten bağımsız genel Türkçe fonetik bozma motoru (ünlü türemesi `krem→kirem`, ünlü düşmesi `bisiklet→bisklet`, ünlü kayması, `mb↔nb`, çift ünsüz, `h/ğ` düşmesi, metatez; `lexicon+zeyrek` ile gerçek kelimeye dönüşüm engellenir), **3.272 modern Türkçe + marka/unvan+bağlaç/çift-ünlü koruma** cümlesi, **602 açık modern çift** ve **6.000 çoklu-cümle parçası**.
+   - Dondurulmuş v2 testi (`test.jsonl.gz`, 1.128 çift) ve `challenge.jsonl` .. `challenge6.jsonl` (1.698 anahtar) sıfır sızıntıyla dışlanır.
+2. **Yüksek kapasiteli Colab Pro L4 eğitimi (`configs/v5.json`, `colab/megazeka_v5_l4.ipynb`):**
+   - LoRA **`r=64`, `alpha=128`, `all-linear`** (43.057.152 / 624.710.400 eğitilebilir parametre, %6,89), bucketed length batching, etkili parti 32, cosine LR (`4e-4 → 4e-5`, 531 adım warmup), 2,5 epoch = **17.718 adım** (566.976 örnek), Colab Pro L4'te **151 dk**. En iyi doğrulama kaybı: **0,01084** (@17.000; v4: 0,02179).
+3. **Çıkarım ve sözlük düzeltmeleri:**
+   - [`src/megazeka/dictionary.py`](src/megazeka/dictionary.py): çok adaylı sıralamaya diyakritik/epentez/fonetik yakınlık + sıklık önseli eklendi (`geçikmeli → gecikmeli`, `asensörü → asansörü`, `tafsiyesine → tavsiyesine`).
+   - [`src/megazeka/inference.py`](src/megazeka/inference.py): parça koruma filtresinin (`guard()`) düzenleme oranı `lower_tr` üzerinden ölçülecek şekilde düzeltildi; ters CapsLock + bitişik kelimelerde (`bEN SIZEYETISIRIM`, `sIZINSUÖUNUZDEĞIL.`, `bEN YARINSABAH ERKENKALKACAĞIM`) doğru model çıktılarının reddedilmesi önlendi.
+   - [`scripts/export_gguf.py`](scripts/export_gguf.py): birleştirilmiş ByT5-base + v5 LoRA ağırlıklarını `llama.cpp` uyumlu bayt-birebir GGUF'a (`F16` / `Q8_0` / `Q4_K_M`) dönüştürür.
+
+| Küme | v3.2 | v4 | v4 + sözlük | **v5** | **v5 + sözlük** |
+|---|---:|---:|---:|---:|---:|
+| Donmuş test tam eşleşme (1.128) | %78,1 | %79,3 | %81,6 | **%87,6** *(ham guard %87,4)* | **%88,2** *(%88,0)* |
+| Donmuş test düzenleme F1 | 0,909 | 0,907 | 0,913 | **0,946** *(0,941)* | **0,948** *(0,943)* |
+| Donmuş test WER ↓ | %5,87 | %5,67 | — | **%3,21** *(%3,32)* | **%2,98** *(%3,08)* |
+| Temiz cümle bozma (282 temiz, düşük iyi) | 3 | 6 | 8 | 8 (%2,8) | 9 (%3,2) |
+| challenge (81) | 72 | 77 | 77 | **77** (0/17 bozma) | **77** |
+| challenge2 (66) | 60 | 63 | 63 | **63** (0/16 bozma) | **63** |
+| challenge3 (84) | 59 | 73 | 74 | **79** | **79** |
+| challenge4 (90) | 30 | 62 | 75 | **70** | **82 (%91,1)** |
+| ↳ challenge4 liste dışı (25) | 1 | 4 | 16 | **11** | **20** *(karışık 10/10)* |
+| challenge5 — kör (70) | — | 44 | 59 | **59 (%84,3)** | **64 (%91,4)** |
+| ↳ challenge5 yeni sözcük (26) | — | 7 | 20 | **21** | **25 (%96,2)** |
+| challenge6 — yeni kör (80) | — | 53 | 61 | **76 (%95,0)** *(73)* | **78 (%97,5)** *(75)* |
+
+Eşleştirilmiş kesin McNemar p-değerleri (v4 → v5, Colab ölçümleri): dondurulmuş test **`p = 5,5e-15`** (117 kazanç, 26 kayıp); dondurulmuş test + sözlük **`p = 1,0e-10`** (102 kazanç, 29 kayıp); kör `challenge5` **`p = 0,0026`** (19 kazanç, 4 kayıp); yeni kör `challenge6` **`p = 1,9e-6`** (20 kazanç, 0 kayıp).
+
+**v5'i dürüst okumak.** v4'te görülmemiş sözcüklerde tek başına 4/25 ve 7/26 kalan model, v5'te sözlük katmanı **olmadan bile** 11/25 ve 21/26'ya sıçradı; iyileştirilmiş sözlükle `challenge5` yeni sözcüklerde 25/26, yeni kör `challenge6` fonetik hatalarda 30/30 ve karışık gerçek cümlelerde 15/15'e ulaştı. Kalan kusurlar: `challenge5`'teki 6 başarısızlığın 2'si modelin küçük harfli test hedefini doğru marka yazımına çevirmesi (`Whatsapp → WhatsApp`, `github → GitHub`); gerçek kalanlar `profitörol`, `deploy → deplay`, `Babaannem → Baba annem`, `geliyon → geliyorsun` ve `challenge4`'te iki düzenlemelik/zeyrek'in geçerli saydığı birkaç sözcük (`mesala`, `sitili`, `deterjeni`, `motorsikletini`). Donmuş testte temiz cümle bozma 6'dan 8'e (%2,8) çıktı. Ham özet ve eğitim geçmişi [`reports/v5/v5_colab_summary.json`](reports/v5/v5_colab_summary.json) ve [`reports/v5/history.jsonl`](reports/v5/history.jsonl) dosyalarındadır.
+
+### v4 (önceki sürüm)
 
 v4, taban modeli `google/byt5-small` yerine **`google/byt5-base`** (581.653.248 parametre) yapar; LoRA rank 16 ile
 toplam 592.417.536 parametrenin 10.764.288'i eğitilir. Veri, iç adıyla v3.5'tir (aşağıda "Veri ve lisanslar");
@@ -447,8 +486,9 @@ Tek dış metin kaynağı, **Common Voice Türkçe Sentence Collector** dosyası
 - [Kaynağın sabit sürümü](https://raw.githubusercontent.com/common-voice/common-voice/b12cde653757295103c5948c1cd601b166e1b905/server/data/tr/sentence-collector.txt)
 - [Common Voice lisans açıklaması](https://github.com/common-voice/common-voice#licensing-and-content-source): bu cümleler **CC0-1.0**. Depodaki program kodunun MPL-2.0 lisansı ile cümlelerin lisansı farklıdır. Buraya Common Voice program kodu alınmadı.
 - [Sentence Collector süreci](https://github.com/common-voice/sentence-collector): kamu malı cümle toplama ve gözden geçirme.
-- Temel model: **Apache-2.0**; v4 için `google/byt5-base`, `92d8c008d55cf7c254915bac165171dfe6c20c44` sürümü; v3.2 ve öncesi için `google/byt5-small`, `68377bdc18a2ffec8a0533fef03b1c513a4dd49d` sürümü.
-- Projede yazılan kod: `LICENSE` dosyasında MIT. Diğer Python paketleri kendi lisanslarını korur; kurulu dağıtımların `.dist-info` dizinlerinde lisans kayıtları vardır.
+- Temel model: **Apache-2.0**; v5 ve v4 için `google/byt5-base`, `92d8c008d55cf7c254915bac165171dfe6c20c44` sürümü; v3.2 ve öncesi için `google/byt5-small`, `68377bdc18a2ffec8a0533fef03b1c513a4dd49d` sürümü.
+- **v5 ağırlıkları (LoRA + GGUF) ve v5 veri seti:** **CC BY-NC-SA 4.0** (v4 ve öncesi sürümler kendi eski lisanslarında kalır).
+- Projede yazılan kod: `LICENSE` dosyasında **MIT**. Diğer Python paketleri kendi lisanslarını korur; kurulu dağıtımların `.dist-info` dizinlerinde lisans kayıtları vardır.
 
 `data/raw/source.json`, tam kaynak URL'sini, commit'i ve SHA-256'yı içerir. `data/metadata.json`, küme boyutlarını ve üretilen sıkıştırılmış dosyaların SHA-256 değerlerini tutar.
 
@@ -480,6 +520,8 @@ Sonuç: eğitim 70.831, doğrulama 3.442, test 1.128 çift.
 |---|---:|---:|---|
 | Eğitim | 13.387 | 55.902 | 31.932 Common Voice · 8.792 gündelik · 1.272 birleşik · 13.906 hedefli |
 | Doğrulama | 639 | 2.650 | 640 Common Voice · 800 gündelik · 1.210 hedefli |
+| **Eğitim (v5)** | **45.262** | **226.789** | v3.5 + 14.882 ek Common Voice + genel fonetik gürültü + 3.142 modern Türkçe + 6.000 birleşik |
+| **Doğrulama (v5)** | **1.754** | **4.403** | v3.5 + 338 ek Common Voice + 467 fonetik + 130 modern + açık çiftler |
 | **Eğitim (v3.5, v4)** | 20.756 | 70.831 | v3.2 satırları (139'u denetimle çıkarıldı ya da düzeltildi) + 15.038 v3.5 hedefli |
 | **Doğrulama (v3.5, v4)** | 1.261 | 3.442 | v3.2 satırları (4'ü denetimle çıkarıldı ya da düzeltildi) + 795 v3.5 hedefli |
 | Test (v2'den dondurulmuş) | 282 | 1.128 | 640 Common Voice · 488 gündelik |

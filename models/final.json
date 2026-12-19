@@ -1,6 +1,7 @@
 {
-  "adapter": "models/checkpoints/best",
+  "version": "v5",
+  "adapter": "models/checkpoints/v5",
   "base": "models/base-byt5-base",
-  "best_step": 6750,
-  "note": "Son model en iyi kontrol noktasına işaret eder; kopya yok."
+  "best_step": 17000,
+  "note": "Son model en iyi v5 kontrol noktasına işaret eder; kopya yok."
 }
