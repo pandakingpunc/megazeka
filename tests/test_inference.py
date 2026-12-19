@@ -38,3 +38,13 @@ def test_base_of_resolution(tmp_path):
     assert base_of(tmp_path) == (ROOT/'models/base', 'google/byt5-small')
     (tmp_path/'training_config.json').write_text('{"base": "models/base-byt5-base", "base_name": "google/byt5-base"}', encoding='utf-8')
     assert base_of(tmp_path) == (ROOT/'models/base-byt5-base', 'google/byt5-base')
+
+
+def test_guard_allows_case_and_spacing_fix():
+    from megazeka.inference import guard
+    final, warning = guard('bEN YARINSABAH ERKENKALKACAĞIM', 'Ben yarın sabah erken kalkacağım.', [1])
+    assert final == 'Ben yarın sabah erken kalkacağım.'
+    assert warning is None
+    final2, warning2 = guard('sIZINSUÖUNUZDEĞIL.', 'Sizin suçunuz değil.', [1])
+    assert final2 == 'Sizin suçunuz değil.'
+    assert warning2 is None

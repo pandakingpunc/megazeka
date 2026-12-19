@@ -110,7 +110,7 @@ def guard(part, raw, ids, conservative=True, lexicon_guard=LEXICON_GUARD_DEFAULT
     from rapidfuzz.distance import Levenshtein
     final, warnings = raw, []
     if conservative:
-        ratio = Levenshtein.distance(part, raw) / max(1, len(part))
+        ratio = Levenshtein.distance(lower_tr(part), lower_tr(raw)) / max(1, len(part))
         if not raw.strip() or ratio > MAX_CHUNK_EDIT_RATIO or len(raw) < MIN_LENGTH_RATIO * len(part) or 1 not in ids:
             return part, 'kapsamlı/eksik üretim korunma filtresiyle reddedildi'
         final, blocked = guard_words(part, raw)

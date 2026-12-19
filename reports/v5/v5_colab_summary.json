@@ -1,0 +1,432 @@
+{
+  "checkpoint": "/content/drive/MyDrive/megazeka-v5/checkpoints/best",
+  "config": {
+    "version": "v5",
+    "base_name": "google/byt5-base",
+    "base": "models/base-byt5-base",
+    "rank": 64,
+    "lora_alpha": 128,
+    "lora_dropout": 0.05,
+    "target_modules": "all-linear",
+    "epochs": 2.5,
+    "batch_size": 16,
+    "gradient_accumulation": 2,
+    "eval_batch_size": 64,
+    "learning_rate": 0.0004,
+    "min_lr_ratio": 0.1,
+    "warmup_ratio": 0.03,
+    "weight_decay": 0.01,
+    "eval_every": 1000,
+    "patience": 6,
+    "seed": 5000,
+    "max_bytes": 176,
+    "steps": 17718,
+    "warmup_steps": 531
+  },
+  "results": {
+    "test_v5": {
+      "examples": 1128,
+      "cer": 0.007778841550981331,
+      "wer": 0.033152909336941816,
+      "exact_match": 0.874113475177305,
+      "edit_precision": 0.9470899470899471,
+      "edit_recall": 0.9343773303504848,
+      "edit_f1": 0.9406906906906907,
+      "clean_examples": 282,
+      "overcorrection": 0.028368794326241134,
+      "seconds": 91.8
+    },
+    "test_v5_dict": {
+      "examples": 1128,
+      "cer": 0.007276208712302537,
+      "wer": 0.030784844384303112,
+      "exact_match": 0.8803191489361702,
+      "edit_precision": 0.9491312012087635,
+      "edit_recall": 0.9368630375341784,
+      "edit_f1": 0.942957217913435,
+      "clean_examples": 282,
+      "overcorrection": 0.031914893617021274,
+      "seconds": 105.5
+    },
+    "challenge_v5": {
+      "exact": 77,
+      "total": 81,
+      "exact_match": 0.9506,
+      "overcorrection": 0.0,
+      "clean_changed": 0,
+      "clean_total": 17,
+      "categories": {
+        "yumuşama": {
+          "exact": 9,
+          "total": 10
+        },
+        "ne_yap": {
+          "exact": 11,
+          "total": 12
+        },
+        "sohbet": {
+          "exact": 6,
+          "total": 8
+        },
+        "yazım_yanlışı": {
+          "exact": 17,
+          "total": 17
+        },
+        "kesme_işareti": {
+          "exact": 8,
+          "total": 8
+        },
+        "ı_i_isimleri": {
+          "exact": 9,
+          "total": 9
+        },
+        "doğru_cümle": {
+          "exact": 17,
+          "total": 17
+        }
+      },
+      "seconds": 3.2
+    },
+    "challenge_v5_dict": {
+      "exact": 77,
+      "total": 81,
+      "exact_match": 0.9506,
+      "overcorrection": 0.0,
+      "clean_changed": 0,
+      "clean_total": 17,
+      "categories": {
+        "yumuşama": {
+          "exact": 9,
+          "total": 10
+        },
+        "ne_yap": {
+          "exact": 11,
+          "total": 12
+        },
+        "sohbet": {
+          "exact": 6,
+          "total": 8
+        },
+        "yazım_yanlışı": {
+          "exact": 17,
+          "total": 17
+        },
+        "kesme_işareti": {
+          "exact": 8,
+          "total": 8
+        },
+        "ı_i_isimleri": {
+          "exact": 9,
+          "total": 9
+        },
+        "doğru_cümle": {
+          "exact": 17,
+          "total": 17
+        }
+      },
+      "seconds": 3.4
+    },
+    "challenge2_v5": {
+      "exact": 63,
+      "total": 66,
+      "exact_match": 0.9545,
+      "overcorrection": 0.0,
+      "clean_changed": 0,
+      "clean_total": 16,
+      "categories": {
+        "ı_i_isimleri": {
+          "exact": 12,
+          "total": 12
+        },
+        "yazım_yanlışı": {
+          "exact": 14,
+          "total": 14
+        },
+        "doğru_kelime_koruma": {
+          "exact": 15,
+          "total": 16
+        },
+        "noktalama": {
+          "exact": 5,
+          "total": 6
+        },
+        "sohbet": {
+          "exact": 9,
+          "total": 10
+        },
+        "doğru_cümle": {
+          "exact": 8,
+          "total": 8
+        }
+      },
+      "seconds": 3.2
+    },
+    "challenge2_v5_dict": {
+      "exact": 63,
+      "total": 66,
+      "exact_match": 0.9545,
+      "overcorrection": 0.0,
+      "clean_changed": 0,
+      "clean_total": 16,
+      "categories": {
+        "ı_i_isimleri": {
+          "exact": 12,
+          "total": 12
+        },
+        "yazım_yanlışı": {
+          "exact": 14,
+          "total": 14
+        },
+        "doğru_kelime_koruma": {
+          "exact": 15,
+          "total": 16
+        },
+        "noktalama": {
+          "exact": 5,
+          "total": 6
+        },
+        "sohbet": {
+          "exact": 9,
+          "total": 10
+        },
+        "doğru_cümle": {
+          "exact": 8,
+          "total": 8
+        }
+      },
+      "seconds": 3.2
+    },
+    "challenge3_v5": {
+      "exact": 79,
+      "total": 84,
+      "exact_match": 0.9405,
+      "overcorrection": 0.0513,
+      "clean_changed": 2,
+      "clean_total": 39,
+      "categories": {
+        "yazım": {
+          "exact": 16,
+          "total": 16
+        },
+        "özel_ad": {
+          "exact": 13,
+          "total": 14
+        },
+        "koruma": {
+          "exact": 19,
+          "total": 20
+        },
+        "sohbet": {
+          "exact": 10,
+          "total": 10
+        },
+        "bağlaç": {
+          "exact": 11,
+          "total": 12
+        },
+        "karışık": {
+          "exact": 10,
+          "total": 12
+        }
+      },
+      "seconds": 3.7
+    },
+    "challenge3_v5_dict": {
+      "exact": 79,
+      "total": 84,
+      "exact_match": 0.9405,
+      "overcorrection": 0.0513,
+      "clean_changed": 2,
+      "clean_total": 39,
+      "categories": {
+        "yazım": {
+          "exact": 16,
+          "total": 16
+        },
+        "özel_ad": {
+          "exact": 13,
+          "total": 14
+        },
+        "koruma": {
+          "exact": 19,
+          "total": 20
+        },
+        "sohbet": {
+          "exact": 10,
+          "total": 10
+        },
+        "bağlaç": {
+          "exact": 11,
+          "total": 12
+        },
+        "karışık": {
+          "exact": 10,
+          "total": 12
+        }
+      },
+      "seconds": 4.2
+    },
+    "challenge4_v5": {
+      "exact": 70,
+      "total": 90,
+      "exact_match": 0.7778,
+      "overcorrection": 0.12,
+      "clean_changed": 3,
+      "clean_total": 25,
+      "categories": {
+        "listede": {
+          "exact": 30,
+          "total": 30
+        },
+        "liste_dışı": {
+          "exact": 11,
+          "total": 25
+        },
+        "koruma": {
+          "exact": 22,
+          "total": 25
+        },
+        "karışık": {
+          "exact": 7,
+          "total": 10
+        }
+      },
+      "seconds": 3.8
+    },
+    "challenge4_v5_dict": {
+      "exact": 82,
+      "total": 90,
+      "exact_match": 0.9111,
+      "overcorrection": 0.12,
+      "clean_changed": 3,
+      "clean_total": 25,
+      "categories": {
+        "listede": {
+          "exact": 30,
+          "total": 30
+        },
+        "liste_dışı": {
+          "exact": 20,
+          "total": 25
+        },
+        "koruma": {
+          "exact": 22,
+          "total": 25
+        },
+        "karışık": {
+          "exact": 10,
+          "total": 10
+        }
+      },
+      "seconds": 8.7
+    },
+    "challenge5_v5": {
+      "exact": 59,
+      "total": 70,
+      "exact_match": 0.8429,
+      "overcorrection": 0.2,
+      "clean_changed": 6,
+      "clean_total": 30,
+      "categories": {
+        "öğretilmiş": {
+          "exact": 11,
+          "total": 11
+        },
+        "yeni_sözcük": {
+          "exact": 21,
+          "total": 26
+        },
+        "koruma": {
+          "exact": 24,
+          "total": 30
+        },
+        "karışık": {
+          "exact": 3,
+          "total": 3
+        }
+      },
+      "seconds": 5.6
+    },
+    "challenge5_v5_dict": {
+      "exact": 64,
+      "total": 70,
+      "exact_match": 0.9143,
+      "overcorrection": 0.1667,
+      "clean_changed": 5,
+      "clean_total": 30,
+      "categories": {
+        "öğretilmiş": {
+          "exact": 11,
+          "total": 11
+        },
+        "yeni_sözcük": {
+          "exact": 25,
+          "total": 26
+        },
+        "koruma": {
+          "exact": 25,
+          "total": 30
+        },
+        "karışık": {
+          "exact": 3,
+          "total": 3
+        }
+      },
+      "seconds": 9.3
+    },
+    "challenge6_v5": {
+      "exact": 73,
+      "total": 80,
+      "exact_match": 0.9125,
+      "overcorrection": 0.05,
+      "clean_changed": 1,
+      "clean_total": 20,
+      "categories": {
+        "fonetik_yeni": {
+          "exact": 29,
+          "total": 30
+        },
+        "koruma_modern": {
+          "exact": 19,
+          "total": 20
+        },
+        "bitisik_caps": {
+          "exact": 11,
+          "total": 15
+        },
+        "karisik_gercek": {
+          "exact": 14,
+          "total": 15
+        }
+      },
+      "seconds": 5.3
+    },
+    "challenge6_v5_dict": {
+      "exact": 75,
+      "total": 80,
+      "exact_match": 0.9375,
+      "overcorrection": 0.05,
+      "clean_changed": 1,
+      "clean_total": 20,
+      "categories": {
+        "fonetik_yeni": {
+          "exact": 30,
+          "total": 30
+        },
+        "koruma_modern": {
+          "exact": 19,
+          "total": 20
+        },
+        "bitisik_caps": {
+          "exact": 11,
+          "total": 15
+        },
+        "karisik_gercek": {
+          "exact": 15,
+          "total": 15
+        }
+      },
+      "seconds": 6.0
+    }
+  }
+}
